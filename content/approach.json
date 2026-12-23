@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Clarify the brief",
+    "text": "Turn open requests into scope, success criteria and stakeholder needs.",
+    "points": [
+      "Scope & success criteria",
+      "Stakeholder needs",
+      "Assumptions logged"
+    ],
+    "color": "blue"
+  },
+  {
+    "title": "Plan the work",
+    "text": "Build the structure the team will deliver against.",
+    "points": [
+      "WBS & schedule",
+      "Milestones & owners",
+      "Dependencies mapped"
+    ],
+    "color": "teal"
+  },
+  {
+    "title": "Keep control",
+    "text": "Make progress and problems visible, and raise blockers early.",
+    "points": [
+      "RAID logs & action trackers",
+      "Meeting minutes",
+      "Status reports"
+    ],
+    "color": "amber"
+  },
+  {
+    "title": "Deliver & hand over",
+    "text": "Prove it meets the brief before it leaves the team.",
+    "points": [
+      "Checks against acceptance criteria",
+      "UAT & approvals",
+      "Clean handover"
+    ],
+    "color": "coral"
+  }
+]

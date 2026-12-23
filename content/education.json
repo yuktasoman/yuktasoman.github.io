@@ -1,0 +1,42 @@
+{
+  "award": {
+    "image": "/assets/img/apm-award.jpg",
+    "alt": "Yukta Soman holding her APM Project Management Challenge 2025 winner certificate and trophy",
+    "title": "Winner · APM Wessex PM Challenge 2025",
+    "text": "Quality Assurance Lead on the winning Kultura team."
+  },
+  "degrees": [
+    {
+      "highlight": "MSc",
+      "highlightSmall": "",
+      "years": "2024 – 2025 · University of Southampton",
+      "title": "MSc Project Management, Distinction",
+      "text": "Dean's List. Dissertation (72%) on procurement-phase construction risks, using survey data from 54 professionals."
+    },
+    {
+      "highlight": "8.72",
+      "highlightSmall": "/10",
+      "years": "2018 – 2022 · AISSMS IOIT, Pune",
+      "title": "BE Instrumentation & Control Engineering",
+      "text": "CGPA with Distinction, plus a published research paper on digital twin technology."
+    }
+  ],
+  "certifications": [
+    {
+      "name": "PMI Kickoff: Agile and Predictive Project Management",
+      "issuer": "PMI"
+    },
+    {
+      "name": "Cognitive Project Management in AI",
+      "issuer": "PMI"
+    },
+    {
+      "name": "Project Management: Technical Projects",
+      "issuer": "LinkedIn Learning"
+    },
+    {
+      "name": "Project Resource Management",
+      "issuer": "LinkedIn Learning"
+    }
+  ]
+}

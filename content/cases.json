@@ -1,0 +1,142 @@
+[
+  {
+    "badge": "Winner · APM Wessex PM Challenge 2025",
+    "title": "Kultura",
+    "image": "/assets/img/kultura-prototype.webp",
+    "alt": "Kultura mobile prototype screens showing cultural content, registration, the artisan marketplace and local events",
+    "inset": "/assets/img/kultura-checklist.svg",
+    "insetAlt": "Extract from the Kultura project assurance checklist covering scope, stakeholders, governance, planning, risk and reporting",
+    "summary": "Structured quality control for a student-built cultural exchange and artisan-support platform for a real client.",
+    "facts": [
+      {
+        "label": "Role",
+        "text": "Quality Assurance Lead, Oct 2024 – May 2025"
+      },
+      {
+        "label": "Actions",
+        "text": "Quality plan, acceptance criteria, KPIs and review checkpoints; a 25-item risk register; reviews against client, GDPR and accessibility requirements."
+      },
+      {
+        "label": "Outcome",
+        "text": "Gaps became corrective actions before delivery. The team won the 2025 regional challenge."
+      }
+    ],
+    "numbers": [
+      {
+        "value": "25",
+        "label": "risks logged"
+      },
+      {
+        "value": "6",
+        "label": "key risks prioritised"
+      },
+      {
+        "value": "4",
+        "label": "review areas"
+      }
+    ]
+  },
+  {
+    "badge": "Borgward Group",
+    "title": "Multi-project delivery",
+    "image": "/assets/img/borgward-delivery.svg",
+    "alt": "Non-confidential reconstruction of cross-functional project delivery responsibilities at Borgward Group",
+    "inset": "",
+    "insetAlt": "",
+    "summary": "Keeping 20+ concurrent projects moving, and recovering one at risk after its developer left.",
+    "facts": [
+      {
+        "label": "Role",
+        "text": "Brand Development Manager, Dec 2022 – Mar 2024"
+      },
+      {
+        "label": "Actions",
+        "text": "Briefs into schedules, owners and trackers; budgets, supplier quotes, risks, changes and approvals; freelance cover and end-of-sprint reviews."
+      },
+      {
+        "label": "Outcome",
+        "text": "The at-risk project was delivered. Clients and teams stayed aligned through updates and minutes."
+      }
+    ],
+    "numbers": [
+      {
+        "value": "20+",
+        "label": "projects"
+      },
+      {
+        "value": "32",
+        "label": "people"
+      },
+      {
+        "value": "~15",
+        "label": "months"
+      }
+    ]
+  },
+  {
+    "badge": "Ufton Court",
+    "title": "Exploring Navigation",
+    "image": "/assets/img/ufton-navigation.webp",
+    "alt": "Operation Ufton Rescue concept slide describing a woodland navigation activity using maps, compasses and team challenges",
+    "inset": "",
+    "insetAlt": "",
+    "summary": "A broad client brief, and four weeks to respond.",
+    "facts": [
+      {
+        "label": "Role",
+        "text": "Project Lead, Jan – Feb 2025"
+      },
+      {
+        "label": "Actions",
+        "text": "Turned the brief into a delivery plan with milestones and responsibilities; coordinated progress; presented recommendations to the client."
+      },
+      {
+        "label": "Outcome",
+        "text": "One concept was shortlisted for possible implementation."
+      }
+    ],
+    "numbers": [
+      {
+        "value": "4",
+        "label": "week window"
+      },
+      {
+        "value": "1",
+        "label": "concept shortlisted"
+      }
+    ]
+  },
+  {
+    "badge": "Research · Published",
+    "title": "Digital twin system",
+    "image": "/assets/img/digital-twin.webp",
+    "alt": "Digital twin simulation showing two conveyor tracks and the central box-lifting mechanism",
+    "inset": "",
+    "insetAlt": "",
+    "summary": "An industry-sponsored, sensor-led automation project, planned and validated end to end.",
+    "facts": [
+      {
+        "label": "Role",
+        "text": "Planned and documented the schedule; supported integration, testing and validation."
+      },
+      {
+        "label": "Actions",
+        "text": "Built the project schedule and supported testing of a simulated system in iPhysics Player."
+      },
+      {
+        "label": "Outcome",
+        "text": "A working digital twin and a published research paper."
+      }
+    ],
+    "numbers": [
+      {
+        "value": "8.5",
+        "label": "months"
+      },
+      {
+        "value": "1",
+        "label": "published paper"
+      }
+    ]
+  }
+]

@@ -1,0 +1,218 @@
+{
+  "greeting": "Hi! Ask me anything about Yukta's experience, skills or availability.",
+  "suggestions": [
+    "How does she manage risk?",
+    "Can she work in the UK?",
+    "What tools does she use?",
+    "Tell me about the APM award",
+    "International experience?"
+  ],
+  "answers": [
+    {
+      "keywords": [
+        "risk",
+        "raid",
+        "register",
+        "issue",
+        "mitigat"
+      ],
+      "answer": "On Kultura she maintained a 25-item risk register and helped prioritise six key risks. At Borgward she tracked risks, changes and approvals across 20+ projects, raising blockers with their likely cost or schedule impact. Her MSc dissertation (72%) studied procurement-phase construction risks with survey data from 54 professionals."
+    },
+    {
+      "keywords": [
+        "tool",
+        "software",
+        "jira",
+        "excel",
+        "asana",
+        "notion",
+        "monday",
+        "clickup",
+        "sharepoint"
+      ],
+      "answer": "Microsoft Project, Jira, Excel, Google Sheets, Asana, Monday.com, ClickUp, Notion, Teams, SharePoint and PowerPoint. On Kultura she kept evidence and decisions visible in ClickUp and Notion."
+    },
+    {
+      "keywords": [
+        "method",
+        "agile",
+        "scrum",
+        "kanban",
+        "waterfall",
+        "hybrid",
+        "moscow"
+      ],
+      "answer": "Agile, Scrum, Kanban, Waterfall, Hybrid and MoSCoW. At Borgward she added end-of-sprint reviews to recover an at-risk software project."
+    },
+    {
+      "keywords": [
+        "visa",
+        "work in",
+        "right",
+        "relocat",
+        "start",
+        "notice",
+        "availab",
+        "graduate"
+      ],
+      "answer": "She can work in the UK under the Graduate Route, is open to relocation and can start at short notice."
+    },
+    {
+      "keywords": [
+        "role",
+        "job",
+        "looking",
+        "seek",
+        "position",
+        "hire",
+        "open to"
+      ],
+      "answer": "Project Coordinator, PMO Analyst, Project Support and Assistant Project Manager roles across the UK."
+    },
+    {
+      "keywords": [
+        "award",
+        "apm",
+        "win",
+        "won",
+        "challenge",
+        "prize"
+      ],
+      "answer": "She was Quality Assurance Lead on Kultura, the team that won 1st place in the APM Wessex PM Challenge 2025."
+    },
+    {
+      "keywords": [
+        "aiesec",
+        "international",
+        "cross-cultur",
+        "volunteer",
+        "culture"
+      ],
+      "answer": "At AIESEC in Pune (Feb 2021 – Jan 2022) she coordinated with partners in Sri Lanka, Egypt and Turkey, supported two university MoUs, and led a six-person team recognised as Best Team / Best Delegation at the regional conference."
+    },
+    {
+      "keywords": [
+        "borgward",
+        "experience",
+        "pune",
+        "multi",
+        "brand",
+        "career"
+      ],
+      "answer": "At Borgward Group (Dec 2022 – Mar 2024) she kept 20+ client-facing projects moving across a 32-person organisation, reporting to the Director, and recovered a software project after its developer left."
+    },
+    {
+      "keywords": [
+        "quality",
+        "qa",
+        "kultura",
+        "gdpr",
+        "accessib",
+        "kpi",
+        "acceptance"
+      ],
+      "answer": "As QA Lead on Kultura she set the quality plan, acceptance criteria, KPIs and review checkpoints, and reviewed outputs against client, GDPR and accessibility requirements. Gaps became corrective actions before delivery."
+    },
+    {
+      "keywords": [
+        "educat",
+        "degree",
+        "msc",
+        "study",
+        "universit",
+        "southampton",
+        "qualif",
+        "engineer",
+        "cgpa"
+      ],
+      "answer": "MSc Project Management with Distinction from the University of Southampton (2024–25, Dean's List), and a BE in Instrumentation & Control Engineering from AISSMS IOIT, Pune (CGPA 8.72/10 with Distinction)."
+    },
+    {
+      "keywords": [
+        "cert",
+        "pmi",
+        "linkedin learning",
+        "course"
+      ],
+      "answer": "PMI Kickoff: Agile and Predictive Project Management; Cognitive Project Management in AI (PMI); Project Management: Technical Projects and Project Resource Management (LinkedIn Learning)."
+    },
+    {
+      "keywords": [
+        "stakeholder",
+        "client",
+        "communicat",
+        "present",
+        "people",
+        "team",
+        "lead"
+      ],
+      "answer": "She keeps people aligned through regular updates, MoMs and status reports. She led the Ufton Court assignment from an open brief to a client presentation in four weeks; one concept was shortlisted."
+    },
+    {
+      "keywords": [
+        "budget",
+        "cost",
+        "supplier",
+        "procure",
+        "finance",
+        "change"
+      ],
+      "answer": "At Borgward she tracked budgets, supplier quotations, resources, changes and approvals. Her MSc dissertation focused on procurement-phase risk."
+    },
+    {
+      "keywords": [
+        "uk",
+        "sainsbury",
+        "retail",
+        "current",
+        "now"
+      ],
+      "answer": "She currently works part-time as a Trading Assistant at Sainsbury's Local in Southampton, handling customer service, stock accuracy and shift handovers alongside her job search."
+    },
+    {
+      "keywords": [
+        "contact",
+        "email",
+        "reach",
+        "linkedin",
+        "cv",
+        "phone"
+      ],
+      "answer": "Email yuktasoman8@gmail.com or connect on LinkedIn (linkedin.com/in/yukta-soman-535a0519a). Her CV and evidence portfolio are in the contact section."
+    },
+    {
+      "keywords": [
+        "language",
+        "speak",
+        "hindi",
+        "marathi",
+        "english"
+      ],
+      "answer": "English (fluent), Hindi (native) and Marathi (fluent)."
+    },
+    {
+      "keywords": [
+        "digital twin",
+        "research",
+        "paper",
+        "publish",
+        "sensor",
+        "final-year",
+        "final year"
+      ],
+      "answer": "Her final-year project was an industry-sponsored digital twin box-lifting system, planned and documented over 8.5 months. It produced a working digital twin and a published paper."
+    },
+    {
+      "keywords": [
+        "approach",
+        "process",
+        "how do",
+        "how does",
+        "plan",
+        "phase"
+      ],
+      "answer": "Four phases: clarify the brief, plan the work (WBS, schedule, milestones, owners, dependencies), keep control (RAID logs, trackers, minutes, status reports) and deliver and hand over (acceptance checks, UAT, approvals)."
+    }
+  ],
+  "fallback": "That isn't covered in the portfolio. Try asking about risk, tools, methods, experience, AIESEC, education, UK work rights or contact details, or email yuktasoman8@gmail.com."
+}

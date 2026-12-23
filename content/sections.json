@@ -1,0 +1,56 @@
+{
+  "stats": {
+    "kicker": "Track record",
+    "title": "Numbers from",
+    "accent": "real delivery.",
+    "lede": ""
+  },
+  "approach": {
+    "kicker": "How I work",
+    "title": "From open brief",
+    "accent": "to clean handover.",
+    "lede": "Four phases, run the same way on every project, so nothing surprises the client and nothing slips quietly."
+  },
+  "experience": {
+    "kicker": "Experience",
+    "title": "A career,",
+    "accent": "plotted like a plan.",
+    "lede": "Select any bar to open the role. Use the arrow keys to move between roles."
+  },
+  "cases": {
+    "kicker": "Case studies",
+    "title": "Problems, actions,",
+    "accent": "outcomes.",
+    "lede": "Click any image to view it full screen."
+  },
+  "gallery": {
+    "kicker": "Moments",
+    "title": "Evidence,",
+    "accent": "in pictures.",
+    "lede": ""
+  },
+  "skills": {
+    "kicker": "Skills & tools",
+    "title": "Every skill,",
+    "accent": "traced to evidence.",
+    "lede": "Each capability maps to where Yukta has actually used it."
+  },
+  "education": {
+    "kicker": "Education & recognition",
+    "title": "Trained in",
+    "accent": "the discipline.",
+    "lede": ""
+  },
+  "ask": {
+    "kicker": "Ask the portfolio",
+    "title": "Ask about",
+    "accent": "Yukta's experience.",
+    "lede": "Short on time? Ask a question and get a straight answer drawn from this portfolio."
+  },
+  "contact": {
+    "kicker": "Let's talk",
+    "title": "",
+    "accent": "",
+    "lede": ""
+  }
+}

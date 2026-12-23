@@ -1,0 +1,114 @@
+{
+  "columns": [
+    "Borgward",
+    "Kultura",
+    "Ufton Court",
+    "AIESEC",
+    "MSc"
+  ],
+  "capabilities": [
+    {
+      "name": "Scope definition and WBS",
+      "usedAt": [
+        "Borgward",
+        "Kultura",
+        "Ufton Court",
+        "MSc"
+      ]
+    },
+    {
+      "name": "Schedules, milestones and dependencies",
+      "usedAt": [
+        "Borgward",
+        "Kultura",
+        "Ufton Court"
+      ]
+    },
+    {
+      "name": "Budget, supplier and resource tracking",
+      "usedAt": [
+        "Borgward"
+      ]
+    },
+    {
+      "name": "RAID logs and risk registers",
+      "usedAt": [
+        "Borgward",
+        "Kultura",
+        "MSc"
+      ]
+    },
+    {
+      "name": "Quality plans and acceptance criteria",
+      "usedAt": [
+        "Borgward",
+        "Kultura"
+      ]
+    },
+    {
+      "name": "Status reporting and MoMs",
+      "usedAt": [
+        "Borgward",
+        "Kultura",
+        "Ufton Court",
+        "AIESEC"
+      ]
+    },
+    {
+      "name": "Change control and approvals",
+      "usedAt": [
+        "Borgward"
+      ]
+    },
+    {
+      "name": "UAT and handover",
+      "usedAt": [
+        "Borgward",
+        "Kultura"
+      ]
+    },
+    {
+      "name": "Client and partner presentations",
+      "usedAt": [
+        "Borgward",
+        "Kultura",
+        "Ufton Court",
+        "AIESEC"
+      ]
+    },
+    {
+      "name": "International, cross-cultural teams",
+      "usedAt": [
+        "Kultura",
+        "AIESEC",
+        "MSc"
+      ]
+    }
+  ],
+  "tools": [
+    "Microsoft Project",
+    "Jira",
+    "Excel",
+    "Google Sheets",
+    "Asana",
+    "Monday.com",
+    "ClickUp",
+    "Notion",
+    "Teams",
+    "SharePoint",
+    "PowerPoint"
+  ],
+  "methods": [
+    "Agile",
+    "Scrum",
+    "Kanban",
+    "Waterfall",
+    "Hybrid",
+    "MoSCoW"
+  ],
+  "languages": [
+    "English, fluent",
+    "Hindi, native",
+    "Marathi, fluent"
+  ]
+}

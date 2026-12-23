@@ -1,0 +1,37 @@
+[
+  {
+    "image": "/assets/img/apm-award.jpg",
+    "title": "APM Wessex winner, 2025",
+    "caption": "Certificate and trophy from the APM Project Management Challenge."
+  },
+  {
+    "image": "/assets/img/aiesec-team.jpg",
+    "title": "AIESEC regional conference",
+    "caption": "Best Team / Best Delegation. I am in centre."
+  },
+  {
+    "image": "/assets/img/kultura-prototype.webp",
+    "title": "Kultura prototype",
+    "caption": "Prototype screens from the winning Kultura project."
+  },
+  {
+    "image": "/assets/img/kultura-checklist.svg",
+    "title": "Kultura assurance checklist",
+    "caption": "Extract from the project assurance checklist."
+  },
+  {
+    "image": "/assets/img/borgward-delivery.svg",
+    "title": "Borgward delivery map",
+    "caption": "Non-confidential reconstruction of delivery responsibilities."
+  },
+  {
+    "image": "/assets/img/ufton-navigation.webp",
+    "title": "Operation Ufton Rescue",
+    "caption": "A concept presented to Ufton Court."
+  },
+  {
+    "image": "/assets/img/digital-twin.webp",
+    "title": "Digital twin simulation",
+    "caption": "Conveyor and box-lift mechanism built in iPhysics Player."
+  }
+]
