@@ -89,7 +89,7 @@ nav.top .hire{flex:none;text-decoration:none;font-weight:600;font-size:15px;padd
 .orbitring i{position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--astra);box-shadow:0 0 18px 4px var(--astra)}
 .orbitring.o2 i{background:var(--ok);box-shadow:0 0 18px 4px var(--ok)}
 @keyframes orb{to{transform:translate(-50%,-50%) rotateX(74deg) rotateZ(360deg)}}
-.chipf{position:absolute;z-index:3;padding:12px 16px;border-radius:16px;background:var(--glass2);border:1px solid var(--line2);backdrop-filter:blur(14px);box-shadow:var(--sh);font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;white-space:nowrap;animation:bob 6s ease-in-out infinite}
+.chipf{position:absolute;z-index:3;pointer-events:none;padding:12px 16px;border-radius:16px;background:var(--glass2);border:1px solid var(--line2);backdrop-filter:blur(14px);box-shadow:var(--sh);font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;white-space:nowrap;animation:bob 6s ease-in-out infinite}
 .chipf b{font-size:20px;letter-spacing:-.02em}
 .chipf small{display:block;color:var(--muted);font-weight:500;font-size:12px}
 .chipf .dot{width:10px;height:10px;transform:rotate(45deg);border-radius:2px;flex:none}
@@ -300,6 +300,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 #lbx{top:18px;right:20px}#lbp{left:16px;top:50%;transform:translateY(-50%)}#lbn{right:16px;top:50%;transform:translateY(-50%)}
 @media(max-width:700px){#lb{padding:80px 12px 170px}#lbp,#lbn{top:auto;bottom:84px;transform:none}#lb .cap{bottom:16px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.sw .w,.name .l{opacity:1!important;transform:none!important;filter:none!important}.gb{transform:none}.md{transform:rotate(45deg)}}
+/* content loading */
+#loadfail{display:none;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:400;max-width:min(560px,92vw);padding:14px 18px;border-radius:14px;background:var(--glass2);border:1px solid var(--risk);color:var(--text);font-size:15px}
+#loadfail.show{display:block}
+.empty{color:var(--muted);font-size:15px}
 </style>
 </head>
 <body>
@@ -308,35 +312,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div id="prog"></div>
 
 <nav class="top" aria-label="Primary">
-  <a class="me" href="#home" aria-label="Yukta Soman, home"><img src="assets/img/portrait.webp" alt=""></a>
+  <a class="me" href="#home" aria-label="Home"><img data-portrait src="assets/img/portrait.webp" alt=""></a>
   <div class="links" id="links"><span id="lime"></span>
     <a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#cases">Case studies</a><a href="#gallery">Moments</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#ask">Ask</a>
   </div>
-  <a class="hire" href="#contact">Hire Yukta</a>
+  <a class="hire" href="#contact" id="hireBtn">Get in touch</a>
 </nav>
 
 <main id="main">
 <section class="hero" id="home">
   <div class="wrap hgrid">
     <div class="htext" id="htext">
-      <span class="status"><span class="pulse"></span>Open to UK roles · Graduate Route</span>
+      <span class="status"><span class="pulse"></span><span id="status"></span></span>
       <p class="intro mono">Introducing</p>
-      <h1 class="name" id="name" aria-label="Yukta Soman."><span>Yukta</span> <span class="grad">Soman.</span></h1>
-      <p class="role">Project Coordinator &amp; PMO Analyst</p>
-      <p class="tag">Plans, risks and people. Kept in step. I turn open briefs into <span class="rot" id="rot">clear schedules</span>.</p>
+      <h1 class="name" id="name"><span id="fname"></span> <span class="grad" id="lname"></span></h1>
+      <p class="role" id="role"></p>
+      <p class="tag"><span id="tagline"></span> <span class="rot" id="rot"></span>.</p>
       <div class="hbtns">
         <a class="btn pri" href="#cases">See case studies <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn" href="Yukta-Soman-Project-Management-CV.pdf" target="_blank" rel="noopener">Download CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+        <a class="btn" data-cv href="#" target="_blank" rel="noopener">Download CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
       </div>
     </div>
     <div class="stage" id="stage">
       <span class="orbitring" aria-hidden="true"><i></i></span><span class="orbitring o2" aria-hidden="true"><i></i></span>
-      <div class="pframe" id="pframe" role="button" tabindex="0" aria-label="Open portrait full screen" data-zoom="assets/img/portrait.webp" data-cap="Yukta Soman, Project Coordinator & PMO Analyst">
-        <img src="assets/img/portrait.webp" alt="Portrait of Yukta Soman" width="900" height="900"><span class="shine"></span>
+      <div class="pframe" id="pframe" role="button" tabindex="0" aria-label="Open portrait full screen">
+        <img id="heroImg" data-portrait src="assets/img/portrait.webp" alt="" width="900" height="900"><span class="shine"></span>
       </div>
-      <div class="chipf c1"><span class="dot" style="background:var(--warn)"></span><span><b>1st place</b><small>APM Wessex PM Challenge 2025</small></span></div>
-      <div class="chipf c2"><span class="dot" style="background:var(--ok)"></span><span><b>20+</b><small>projects coordinated</small></span></div>
-      <div class="chipf c3"><span class="dot" style="background:var(--astra)"></span><span><b>MSc · Distinction</b><small>University of Southampton</small></span></div>
+      <div id="badges"></div>
     </div>
   </div>
   <div class="scrollcue mono" aria-hidden="true"><i></i>Scroll</div>
@@ -344,33 +346,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <div class="marq" aria-label="Tools and methods"><div class="mtrack" id="marq"></div></div>
 
-<section class="band" aria-label="Highlights">
+<section class="band" aria-label="Highlights" data-sec="stats">
   <div class="wrap">
-    <p class="kick mono">Track record</p>
-    <h2 class="sw">Numbers from <span class="grad">real delivery.</span></h2>
-    <div class="stats">
-      <div class="glass spot stat rv"><b><span data-count="20">0</span><sup>+</sup></b><p>Client projects coordinated at Borgward</p><div class="bar"><i></i></div></div>
-      <div class="glass spot stat rv"><b><span data-count="25">0</span></b><p>Risks managed on Kultura</p><div class="bar"><i></i></div></div>
-      <div class="glass spot stat rv"><b><span data-count="32">0</span></b><p>People managed across the organisation</p><div class="bar"><i></i></div></div>
-      <div class="glass spot stat rv"><b><span data-count="1">0</span><sup>st</sup></b><p>Place, APM Wessex PM Challenge 2025</p><div class="bar"><i></i></div></div>
-    </div>
+    <p class="kick mono" data-k></p><h2 class="sw" data-t></h2><p class="lede rv" data-l></p>
+    <div class="stats" id="stats"></div>
   </div>
 </section>
 
-<section class="band" id="approach" style="padding-top:0">
+<section class="band" id="approach" style="padding-top:0" data-sec="approach">
   <div class="wrap">
-    <p class="kick mono">How I work</p>
-    <h2 class="sw">From open brief <span class="grad">to clean handover.</span></h2>
-    <p class="lede rv">Four phases, run the same way on every project, so nothing surprises the client and nothing slips quietly.</p>
+    <p class="kick mono" data-k></p><h2 class="sw" data-t></h2><p class="lede rv" data-l></p>
     <div class="stack" id="stack"></div>
   </div>
 </section>
 
-<section class="band" id="experience" style="padding-top:0">
+<section class="band" id="experience" style="padding-top:0" data-sec="experience">
   <div class="wrap">
-    <p class="kick mono">Experience</p>
-    <h2 class="sw">A career, <span class="grad">plotted like a plan.</span></h2>
-    <p class="lede rv">Select any bar to open the role. Use the arrow keys to move between roles.</p>
+    <p class="kick mono" data-k></p><h2 class="sw" data-t></h2><p class="lede rv" data-l></p>
     <div class="glass tl rv" id="tl">
       <div class="legend mono"><span><i style="background:var(--astra)"></i>Work</span><span><i style="background:var(--ok)"></i>Client project</span><span><i style="background:var(--warn)"></i>Leadership</span><span><i style="background:rgba(169,198,242,.4)"></i>Education</span></div>
       <div class="axis"><span></span><div class="years" id="years"></div></div>
@@ -380,19 +372,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band" id="cases" style="padding-top:0">
+<section class="band" id="cases" style="padding-top:0" data-sec="cases">
   <div class="wrap">
-    <p class="kick mono">Case studies</p>
-    <h2 class="sw">Problems, actions, <span class="grad">outcomes.</span></h2>
-    <p class="lede rv">Click any image to view it full screen.</p>
+    <p class="kick mono" data-k></p><h2 class="sw" data-t></h2><p class="lede rv" data-l></p>
     <div class="cases" id="casesList"></div>
   </div>
 </section>
 
-<section class="gal" id="gallery">
+<section class="gal" id="gallery" data-sec="gallery">
   <div class="pin">
     <div class="wrap head">
-      <div><p class="kick mono">Moments</p><h2 class="sw" style="margin:0">Evidence, <span class="grad">in pictures.</span></h2></div>
+      <div><p class="kick mono" data-k></p><h2 class="sw" style="margin:0" data-t></h2></div>
       <div class="gctrl"><button class="rbtn" id="gprev" aria-label="Previous image">←</button><button class="rbtn" id="gnext" aria-label="Next image">→</button></div>
     </div>
     <div class="gtrack" id="gtrack"></div>
@@ -400,74 +390,57 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band" id="skills">
+<section class="band" id="skills" data-sec="skills">
   <div class="wrap">
-    <p class="kick mono">Skills &amp; tools</p>
-    <h2 class="sw">Every skill, <span class="grad">traced to evidence.</span></h2>
-    <p class="lede rv">Each capability maps to where Yukta has actually used it.</p>
+    <p class="kick mono" data-k></p><h2 class="sw" data-t></h2><p class="lede rv" data-l></p>
     <div class="sgrid">
       <div class="glass mxw rv" id="mxw" tabindex="0" aria-label="Skills evidence matrix"><table class="mx" id="mx"></table></div>
       <div class="side">
         <div class="glass spot rv"><h3>Tools</h3><ul class="chips" id="tools"></ul></div>
         <div class="glass spot rv"><h3>Methods</h3><ul class="chips" id="methods"></ul></div>
-        <div class="glass spot rv"><h3>Languages</h3><ul class="chips"><li>English, fluent</li><li>Hindi, native</li><li>Marathi, fluent</li></ul></div>
+        <div class="glass spot rv"><h3>Languages</h3><ul class="chips" id="langs"></ul></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="education" style="padding-top:0">
+<section class="band" id="education" style="padding-top:0" data-sec="education">
   <div class="wrap">
-    <p class="kick mono">Education &amp; recognition</p>
-    <h2 class="sw">Trained in <span class="grad">the discipline.</span></h2>
-    <div class="egrid">
-      <div class="glass award rv">
-        <button class="zoom" data-zoom="assets/img/apm-award.jpg" data-cap="Yukta Soman with her APM Project Management Challenge 2025 winner certificate and trophy"><img src="assets/img/apm-award.jpg" alt="Yukta Soman holding her APM Project Management Challenge 2025 winner certificate and trophy" loading="lazy" width="960" height="1280"></button>
-        <div class="cap"><b>Winner · APM Wessex PM Challenge 2025</b><span>Quality Assurance Lead on the winning Kultura team.</span></div>
-      </div>
-      <div class="glass spot edu rv"><div class="big">MSc</div><div><p class="mono">2024 – 2025 · University of Southampton</p><h3>MSc Project Management, Distinction</h3><p>Dean's List. Dissertation (72%) on procurement-phase construction risks, using survey data from 54 professionals.</p></div></div>
-      <div class="glass spot edu rv"><div class="big">8.72<small>/10</small></div><div><p class="mono">2018 – 2022 · AISSMS IOIT, Pune</p><h3>BE Instrumentation &amp; Control Engineering</h3><p>CGPA with Distinction, plus a published research paper on digital twin technology.</p></div></div>
-      <div class="glass certs rv"><p class="mono">Certifications</p><ul id="certs"></ul></div>
-    </div>
+    <p class="kick mono" data-k></p><h2 class="sw" data-t></h2><p class="lede rv" data-l></p>
+    <div class="egrid" id="egrid"></div>
   </div>
 </section>
 
-<section class="band" id="ask" style="padding-top:0">
+<section class="band" id="ask" style="padding-top:0" data-sec="ask">
   <div class="wrap ask">
     <div>
-      <p class="kick mono">Ask the portfolio</p>
-      <h2 class="sw">Ask about <span class="grad">Yukta's experience.</span></h2>
-      <p class="lede rv">Short on time? Ask a question and get a straight answer drawn from this portfolio.</p>
+      <p class="kick mono" data-k></p><h2 class="sw" data-t></h2><p class="lede rv" data-l></p>
       <div class="sugg rv" id="sugg"></div>
     </div>
     <div class="glass chat rv">
-      <div class="ch"><img src="assets/img/portrait.webp" alt=""><div><b>Ask Yukta's portfolio</b><small>Answers come only from this page</small></div></div>
+      <div class="ch"><img data-portrait src="assets/img/portrait.webp" alt=""><div><b id="askName">Ask the portfolio</b><small>Answers come only from this page</small></div></div>
       <div class="msgs" id="msgs" aria-live="polite"></div>
       <form id="askf"><label for="q" class="sr">Your question</label><input id="q" autocomplete="off" placeholder="e.g. How does she manage risk?"><button class="send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
     </div>
   </div>
 </section>
 
-<section class="band" id="contact" style="padding-top:0">
+<section class="band" id="contact" style="padding-top:0" data-sec="contact">
   <div class="wrap">
     <div class="glass cta rv">
-      <img src="assets/img/portrait.webp" alt="">
-      <p class="mono">Let's talk</p>
-      <h2 class="sw">Your next project. <span class="grad">Kept on track.</span></h2>
-      <p class="lede">Seeking Project Coordinator, PMO Analyst, Project Support and Assistant Project Manager roles across the UK. Can work under the Graduate Route, open to relocation and able to start at short notice.</p>
-      <div class="hbtns">
-        <a class="btn pri" href="mailto:yuktasoman8@gmail.com">Email Yukta</a>
-        <a class="btn" href="https://www.linkedin.com/in/yukta-soman-535a0519a" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="Yukta-Soman-Project-Management-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-        <a class="btn" href="Yukta-Soman-Project-Management-Portfolio.pdf" target="_blank" rel="noopener">Evidence portfolio (PDF)</a>
-      </div>
-      <p class="mail">yuktasoman8@gmail.com · Southampton, UK</p>
+      <img data-portrait src="assets/img/portrait.webp" alt="">
+      <p class="mono" data-k></p>
+      <h2 class="sw" id="ctaTitle"></h2>
+      <p class="lede" id="ctaText"></p>
+      <div class="hbtns" id="ctaBtns"></div>
+      <p class="mail" id="mailLine"></p>
     </div>
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>© 2026 Yukta Soman · Southampton, UK</span><a href="#home">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><span id="footer"></span><a href="#home">Back to top ↑</a></div></footer>
 <a id="top" href="#home" aria-label="Back to top">↑</a>
+<div id="loadfail" role="alert">Some content could not be loaded. Please refresh the page.</div>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
   <div class="bg" id="lbbg"></div>
@@ -483,67 +456,79 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
-const I='assets/img/';
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+/* Everything shown on the page comes from content/*.json, edited in Pages CMS. Treat it as text: always escape. */
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr=v=>Array.isArray(v)?v:[];
+/* Paths saved by the CMS start with "/" (e.g. /assets/img/x.jpg). Make them relative so the site also works under a sub-path. */
+const url=p=>{p=String(p??'').trim();if(!p)return'';if(/^(https?:|mailto:|data:)/i.test(p))return p;return p.replace(/^\/+/,'')};
+const safeHref=p=>{const u=url(p);return /^(javascript|vbscript):/i.test(u)?'#':u};
+const COLORS={blue:'var(--astra)',teal:'var(--ok)',amber:'var(--warn)',coral:'var(--risk)'};
+const col=c=>COLORS[c]||COLORS.blue;
+const TYPES=['work','client','lead','study'];
+const FILES=['settings','sections','stats','approach','experience','cases','gallery','skills','education','ask'];
 
-/* ---------- data (from Yukta's portfolio) ---------- */
-const tools=['Microsoft Project','Jira','Excel','Google Sheets','Asana','Monday.com','ClickUp','Notion','Teams','SharePoint','PowerPoint'];
-const methods=['Agile','Scrum','Kanban','Waterfall','Hybrid','MoSCoW'];
-const phases=[
- {t:'Clarify the brief',p:'Turn open requests into scope, success criteria and stakeholder needs.',li:['Scope & success criteria','Stakeholder needs','Assumptions logged'],c:'var(--astra)'},
- {t:'Plan the work',p:'Build the structure the team will deliver against.',li:['WBS & schedule','Milestones & owners','Dependencies mapped'],c:'var(--ok)'},
- {t:'Keep control',p:'Make progress and problems visible, and raise blockers early.',li:['RAID logs & action trackers','Meeting minutes','Status reports'],c:'var(--warn)'},
- {t:'Deliver & hand over',p:'Prove it meets the brief before it leaves the team.',li:['Checks against acceptance criteria','UAT & approvals','Clean handover'],c:'var(--risk)'}];
-const roles=[
- {id:'be',type:'study',label:'BE Instrumentation & Control',sub:'AISSMS IOIT, Pune',s:'2018-08',e:'2022-06',dates:'2018 – 2022',title:'BE Instrumentation and Control Engineering',org:'AISSMS IOIT, Pune',
-  pts:['CGPA 8.72/10 with Distinction.','Industry-sponsored final-year project: a digital twin box-lifting system, planned and documented over 8.5 months.','Published research on digital twin technology.'],img:'digital-twin.webp',cap:'Digital twin simulation built in iPhysics Player for the final-year project.'},
- {id:'aiesec',type:'lead',label:'International Relations Manager',sub:'AIESEC in Pune',s:'2021-02',e:'2022-01',dates:'Feb 2021 – Jan 2022',title:'International Relations Manager & Senior Manager, University Relations',org:'AIESEC in Pune',
-  pts:['Coordinated with university partners and AIESEC teams in Sri Lanka, Egypt and Turkey across cultures and time zones.','Supported two university MoUs and presented opportunities at six colleges.','Led a six-person volunteer team recognised as Best Team / Best Delegation at the regional conference.','Part of the Pune entity recognised as Best Entity in India at the national conference.'],img:'aiesec-team.jpg',cap:'October regional conference, Best Team / Best Delegation. Yukta is in the centre.'},
- {id:'borgward',type:'work',label:'Brand Development Manager',sub:'Borgward Group, Pune',s:'2022-12',e:'2024-03',dates:'Dec 2022 – Mar 2024',title:'Brand Development Manager',org:'Borgward Group, Pune · reporting to the Director',
-  pts:['Kept 20+ client-facing software, website, digital, creative and technical projects moving across a 32-person organisation.','Turned client briefs into schedules, milestones, owners and action trackers, and captured decisions in MoMs.','Tracked budgets, supplier quotations, resources, risks, changes and approvals, raising blockers with their likely cost or schedule impact.','Recovered a software project after its developer left: clarified client concerns, secured freelance cover and added end-of-sprint reviews.','Researched and presented a seven-part educational video series on technical topics; the strongest reached about 3,400 views.'],img:'borgward-delivery.svg',cap:'Non-confidential reconstruction of responsibilities. No client or commercially sensitive information is shown.'},
- {id:'msc',type:'study',label:'MSc Project Management',sub:'University of Southampton',s:'2024-09',e:'2025-09',dates:'2024 – 2025',title:'MSc Project Management, Distinction',org:'University of Southampton',
-  pts:["Dean's List for outstanding achievement.",'Dissertation (72%) on procurement-phase construction risks, using survey data from 54 professionals.'],img:'apm-award.jpg',cap:'APM Project Management Challenge 2025 winner certificate and trophy.'},
- {id:'kultura',type:'client',label:'Quality Assurance Lead',sub:'Kultura client project',s:'2024-10',e:'2025-05',dates:'Oct 2024 – May 2025',title:'Quality Assurance Lead, Kultura',org:'University of Southampton client project · APM Wessex winner 2025',
-  pts:['Set the quality plan, acceptance criteria, KPIs and review checkpoints.','Maintained a 25-item risk register and helped prioritise six key risks.','Reviewed outputs against client, GDPR and accessibility requirements, and turned gaps into corrective actions.','Kept evidence, decisions and progress visible in ClickUp and Notion.'],img:'kultura-prototype.webp',cap:'Kultura prototype by The Thrive Tribe for the APM Wessex Region challenge.'},
- {id:'ufton',type:'client',label:'Project Lead',sub:'Ufton Court client project',s:'2025-01',e:'2025-02',dates:'Jan – Feb 2025',title:'Project Lead, Exploring Navigation',org:'Ufton Court client project',
-  pts:['Led a four-week assignment from an open brief to a project plan, team actions and a final client presentation.','One concept was shortlisted for possible implementation.'],img:'ufton-navigation.webp',cap:'Operation Ufton Rescue, one of the concepts presented to Ufton Court.'},
- {id:'sainsburys',type:'work',label:'Trading Assistant, part-time',sub:"Sainsbury's Local, Southampton",s:'2025-04',e:null,dates:'Apr 2025 – present',title:'Trading Assistant (part-time)',org:"Sainsbury's Local, Southampton",
-  pts:['Customer service, stock accuracy and clear shift handovers in a fast-paced UK retail environment.','Balancing changing priorities alongside study and job search.']}];
-const cases=[
- {badge:'Winner · APM Wessex PM Challenge 2025',title:'Kultura',img:'kultura-prototype.webp',alt:'Kultura mobile prototype screens showing cultural content, registration, the artisan marketplace and local events',inset:'kultura-checklist.svg',insetAlt:'Extract from the Kultura project assurance checklist covering scope, stakeholders, governance, planning, risk and reporting',
-  sum:'Structured quality control for a student-built cultural exchange and artisan-support platform for a real client.',
-  f:[['Role','Quality Assurance Lead, Oct 2024 – May 2025'],['Actions','Quality plan, acceptance criteria, KPIs and review checkpoints; a 25-item risk register; reviews against client, GDPR and accessibility requirements.'],['Outcome','Gaps became corrective actions before delivery. The team won the 2025 regional challenge.']],n:[['25','risks logged'],['6','key risks prioritised'],['4','review areas']]},
- {badge:'Borgward Group',title:'Multi-project delivery',img:'borgward-delivery.svg',alt:'Non-confidential reconstruction of cross-functional project delivery responsibilities at Borgward Group',
-  sum:'Keeping 20+ concurrent projects moving, and recovering one at risk after its developer left.',
-  f:[['Role','Brand Development Manager, Dec 2022 – Mar 2024'],['Actions',"Briefs into schedules, owners and trackers; budgets, supplier quotes, risks, changes and approvals; freelance cover and end-of-sprint reviews."],['Outcome','The at-risk project was delivered. Clients and teams stayed aligned through updates and minutes.']],n:[['20+','projects'],['32','people'],['~15','months']]},
- {badge:'Ufton Court',title:'Exploring Navigation',img:'ufton-navigation.webp',alt:'Operation Ufton Rescue concept slide describing a woodland navigation activity using maps, compasses and team challenges',
-  sum:'A broad client brief, and four weeks to respond.',
-  f:[['Role','Project Lead, Jan – Feb 2025'],['Actions','Turned the brief into a delivery plan with milestones and responsibilities; coordinated progress; presented recommendations to the client.'],['Outcome','One concept was shortlisted for possible implementation.']],n:[['4','week window'],['1','concept shortlisted']]},
- {badge:'Research · Published',title:'Digital twin system',img:'digital-twin.webp',alt:'Digital twin simulation showing two conveyor tracks and the central box-lifting mechanism',
-  sum:'An industry-sponsored, sensor-led automation project, planned and validated end to end.',
-  f:[['Role','Planned and documented the schedule; supported integration, testing and validation.'],['Actions','Built the project schedule and supported testing of a simulated system in iPhysics Player.'],['Outcome','A working digital twin and a published research paper.']],n:[['8.5','months'],['1','published paper']]}];
-const gallery=[
- ['apm-award.jpg','APM Wessex winner, 2025','Certificate and trophy from the APM Project Management Challenge.'],
- ['aiesec-team.jpg','AIESEC regional conference','Best Team / Best Delegation. I am in centre.'],
- ['kultura-prototype.webp','Kultura prototype','Prototype screens from the winning Kultura project.'],
- ['kultura-checklist.svg','Kultura assurance checklist','Extract from the project assurance checklist.'],
- ['borgward-delivery.svg','Borgward delivery map','Non-confidential reconstruction of delivery responsibilities.'],
- ['ufton-navigation.webp','Operation Ufton Rescue','A concept presented to Ufton Court.'],
- ['digital-twin.webp','Digital twin simulation','Conveyor and box-lift mechanism built in iPhysics Player.']];
-const cols=['Borgward','Kultura','Ufton Court','AIESEC','MSc'];
-const matrix=[['Scope definition and WBS',[1,1,1,0,1]],['Schedules, milestones and dependencies',[1,1,1,0,0]],['Budget, supplier and resource tracking',[1,0,0,0,0]],['RAID logs and risk registers',[1,1,0,0,1]],['Quality plans and acceptance criteria',[1,1,0,0,0]],['Status reporting and MoMs',[1,1,1,1,0]],['Change control and approvals',[1,0,0,0,0]],['UAT and handover',[1,1,0,0,0]],['Client and partner presentations',[1,1,1,1,0]],['International, cross-cultural teams',[0,1,0,1,1]]];
-const certs=[['PMI Kickoff: Agile and Predictive Project Management','PMI'],['Cognitive Project Management in AI','PMI'],['Project Management: Technical Projects','LinkedIn Learning'],['Project Resource Management','LinkedIn Learning']];
+const load=async()=>{const out={};let failed=false;
+ await Promise.all(FILES.map(async f=>{try{const r=await fetch('content/'+f+'.json',{cache:'no-cache'});if(!r.ok)throw 0;out[f]=await r.json()}catch(e){failed=true;out[f]=null}}));
+ if(failed)$('#loadfail').classList.add('show');return out};
 
-/* ---------- render ---------- */
-const zoomBtn=(src,alt,cap,cls='')=>`<button class="zoom ${cls}" data-zoom="${I+src}" data-cap="${cap.replace(/"/g,'&quot;')}"><img src="${I+src}" alt="${alt.replace(/"/g,'&quot;')}" loading="lazy"></button>`;
-$('#marq').innerHTML=[...tools,...methods,...tools,...methods].map(t=>`<span>${t}</span>`).join('');
-$('#tools').innerHTML=tools.map(t=>`<li>${t}</li>`).join('');
-$('#methods').innerHTML=methods.map(t=>`<li>${t}</li>`).join('');
-$('#certs').innerHTML=certs.map(c=>`<li>${c[0]}<small>${c[1]}</small></li>`).join('');
-$('#mx').innerHTML=`<thead><tr><th scope="col">Capability</th>${cols.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${matrix.map(([n,f])=>`<tr><th scope="row">${n}</th>${f.map((v,i)=>`<td>${v?`<span class="md" role="img" aria-label="Used at ${cols[i]}" style="transition-delay:${i*.06}s"></span>`:'<span class="mn" role="img" aria-label="Not applicable"></span>'}</td>`).join('')}</tr>`).join('')}</tbody>`;
-$('#stack').innerHTML=phases.map((p,i)=>`<article class="glass scard" style="top:${110+i*22}px"><div class="num">0${i+1}</div><div><p class="mono">Phase ${i+1}</p><h3>${p.t}</h3><p>${p.p}</p></div><ul>${p.li.map(l=>`<li><i style="background:${p.c}"></i>${l}</li>`).join('')}</ul></article>`).join('');
-$('#casesList').innerHTML=cases.map(c=>`<article class="case"><div class="cmedia"><div class="tilt">${zoomBtn(c.img,c.alt,c.alt)}${c.inset?`<div class="inset">${zoomBtn(c.inset,c.insetAlt,c.insetAlt)}</div>`:''}</div></div><div class="rv"><span class="cbadge"><i></i>${c.badge}</span><h3>${c.title}</h3><p class="sum">${c.sum}</p><dl class="facts">${c.f.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl><div class="nums">${c.n.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div></div></article>`).join('');
-$('#gtrack').innerHTML=gallery.map(g=>`<figure class="gcard" style="margin:0">${zoomBtn(g[0],g[1],g[1]+'. '+g[2])}<p><b>${g[1]}</b>${g[2]}</p></figure>`).join('');
+load().then(init);
+
+function init(D){
+const S=D.settings||{},SEC=D.sections||{},SK=D.skills||{},ED=D.education||{},ASK=D.ask||{};
+const roles=arr(D.experience),cases=arr(D.cases),gallery=arr(D.gallery);
+const fullName=[S.firstName,S.lastName].filter(Boolean).join(' ');
+const zoomBtn=(src,alt,cap)=>src?`<button class="zoom" data-zoom="${esc(url(src))}" data-cap="${esc(cap||alt)}"><img src="${esc(url(src))}" alt="${esc(alt)}" loading="lazy"></button>`:'';
+
+/* ---------- meta + hero ---------- */
+if(S.pageTitle)document.title=S.pageTitle;
+if(S.metaDescription)$('meta[name=description]').setAttribute('content',S.metaDescription);
+if(S.portrait)$$('[data-portrait]').forEach(i=>i.src=url(S.portrait));
+$('#heroImg').alt=fullName?'Portrait of '+fullName:'';
+$('#pframe').dataset.zoom=url(S.portrait||'assets/img/portrait.webp');$('#pframe').dataset.cap=S.portraitCaption||fullName;
+$('.me').setAttribute('aria-label',(fullName||'Portfolio')+', home');
+$('#status').textContent=S.status||'';$('.status').style.display=S.status?'':'none';
+$('#name').setAttribute('aria-label',fullName);
+$('#fname').textContent=S.firstName||'';$('#lname').textContent=(S.lastName||'')+(S.lastName?'.':'');
+$('#role').textContent=S.role||'';$('#tagline').textContent=S.tagline||'';
+const words=arr(S.rotatingWords).filter(Boolean);$('#rot').textContent=words[0]||'';
+$$('[data-cv]').forEach(a=>{a.href=safeHref(S.cv);if(!S.cv)a.style.display='none'});
+$('#hireBtn').textContent=S.firstName?'Hire '+S.firstName:'Get in touch';
+$('#badges').innerHTML=arr(S.badges).slice(0,3).map((b,i)=>`<div class="chipf c${i+1}"><span class="dot" style="background:${col(b.color)}"></span><span><b>${esc(b.title)}</b><small>${esc(b.subtitle)}</small></span></div>`).join('');
+
+/* ---------- section headings ---------- */
+$$('[data-sec]').forEach(sec=>{const c=SEC[sec.dataset.sec]||{};const k=sec.querySelector('[data-k]'),t=sec.querySelector('[data-t]'),l=sec.querySelector('[data-l]');
+ if(k){k.textContent=c.kicker||'';k.style.display=c.kicker?'':'none'}
+ if(t)t.innerHTML=`${esc(c.title)} <span class="grad">${esc(c.accent)}</span>`;
+ if(l){l.textContent=c.lede||'';l.style.display=c.lede?'':'none'}});
+$('#ctaTitle').innerHTML=`${esc(S.ctaTitle)} <span class="grad">${esc(S.ctaAccent)}</span>`;
+$('#ctaText').textContent=S.ctaText||'';
+$('#ctaBtns').innerHTML=[
+ S.email&&`<a class="btn pri" href="mailto:${esc(S.email)}">Email ${esc(S.firstName||'me')}</a>`,
+ S.linkedin&&`<a class="btn" href="${esc(safeHref(S.linkedin))}" target="_blank" rel="noopener">LinkedIn</a>`,
+ S.cv&&`<a class="btn" href="${esc(safeHref(S.cv))}" target="_blank" rel="noopener">CV (PDF)</a>`,
+ S.portfolioPdf&&`<a class="btn" href="${esc(safeHref(S.portfolioPdf))}" target="_blank" rel="noopener">Evidence portfolio (PDF)</a>`].filter(Boolean).join('');
+$('#mailLine').textContent=[S.email,S.location].filter(Boolean).join(' · ');
+$('#footer').textContent=S.footer||'';
+$('#askName').textContent=fullName?`Ask ${S.firstName}'s portfolio`:'Ask the portfolio';
+
+/* ---------- lists ---------- */
+const tools=arr(SK.tools),methods=arr(SK.methods);
+const mq=[...tools,...methods];$('#marq').innerHTML=[...mq,...mq].map(t=>`<span>${esc(t)}</span>`).join('');
+$('#tools').innerHTML=tools.map(t=>`<li>${esc(t)}</li>`).join('');
+$('#methods').innerHTML=methods.map(t=>`<li>${esc(t)}</li>`).join('');
+$('#langs').innerHTML=arr(SK.languages).map(t=>`<li>${esc(t)}</li>`).join('');
+$('#stats').innerHTML=arr(D.stats).map(s=>`<div class="glass spot stat rv"><b><span data-count="${Math.max(0,parseInt(s.value,10)||0)}">0</span>${s.suffix?`<sup>${esc(s.suffix)}</sup>`:''}</b><p>${esc(s.label)}</p><div class="bar"><i></i></div></div>`).join('');
+$('#stack').innerHTML=arr(D.approach).map((p,i)=>`<article class="glass scard" style="top:${110+i*22}px"><div class="num">${String(i+1).padStart(2,'0')}</div><div><p class="mono">Phase ${i+1}</p><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div><ul>${arr(p.points).map(l=>`<li><i style="background:${col(p.color)}"></i>${esc(l)}</li>`).join('')}</ul></article>`).join('');
+const cols=arr(SK.columns);
+$('#mx').innerHTML=`<thead><tr><th scope="col">Capability</th>${cols.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${arr(SK.capabilities).map(r=>{const u=arr(r.usedAt).map(x=>String(x).trim().toLowerCase());return `<tr><th scope="row">${esc(r.name)}</th>${cols.map((c,i)=>u.includes(String(c).trim().toLowerCase())?`<td><span class="md" role="img" aria-label="Used at ${esc(c)}" style="transition-delay:${i*.06}s"></span></td>`:'<td><span class="mn" role="img" aria-label="Not applicable"></span></td>').join('')}</tr>`}).join('')}</tbody>`;
+$('#casesList').innerHTML=cases.map(c=>`<article class="case"><div class="cmedia"><div class="tilt">${zoomBtn(c.image,c.alt,c.alt||c.title)}${c.inset?`<div class="inset">${zoomBtn(c.inset,c.insetAlt,c.insetAlt)}</div>`:''}</div></div><div class="rv"><span class="cbadge"><i></i>${esc(c.badge)}</span><h3>${esc(c.title)}</h3><p class="sum">${esc(c.summary)}</p><dl class="facts">${arr(c.facts).map(f=>`<div><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}</dl><div class="nums">${arr(c.numbers).map(n=>`<div><b>${esc(n.value)}</b><span>${esc(n.label)}</span></div>`).join('')}</div></div></article>`).join('');
+$('#gtrack').innerHTML=gallery.filter(g=>g.image).map(g=>`<figure class="gcard" style="margin:0">${zoomBtn(g.image,g.title,[g.title,g.caption].filter(Boolean).join('. '))}<p><b>${esc(g.title)}</b>${esc(g.caption)}</p></figure>`).join('');
+const aw=ED.award||{};
+$('#egrid').innerHTML=(aw.image?`<div class="glass award rv">${zoomBtn(aw.image,aw.alt||aw.title,aw.alt||aw.title)}<div class="cap"><b>${esc(aw.title)}</b><span>${esc(aw.text)}</span></div></div>`:'')+
+ arr(ED.degrees).map(d=>`<div class="glass spot edu rv"><div class="big">${esc(d.highlight)}${d.highlightSmall?`<small>${esc(d.highlightSmall)}</small>`:''}</div><div><p class="mono">${esc(d.years)}</p><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p></div></div>`).join('')+
+ (arr(ED.certifications).length?`<div class="glass certs rv"><p class="mono">Certifications</p><ul>${arr(ED.certifications).map(c=>`<li>${esc(c.name)}<small>${esc(c.issuer)}</small></li>`).join('')}</ul></div>`:'');
+$$('.award .zoom img').forEach(i=>i.style.objectPosition='50% 35%');
 
 /* split headings into words */
 $$('.sw').forEach(h=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w))f.append(w);else{const s=document.createElement('span');s.className='w';s.textContent=w;f.append(s)}});c.replaceWith(f)}else walk(c)})};walk(h);h.querySelectorAll('.w').forEach((w,i)=>w.style.transitionDelay=i*.07+'s')});
@@ -551,65 +536,48 @@ $$('.sw').forEach(h=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType
 $$('#name>span').forEach((sp,k)=>{const t=sp.textContent;sp.textContent='';sp.setAttribute('aria-hidden','true');[...t].forEach((ch,i)=>{const l=document.createElement('span');l.className='l'+(k?' grad':'');l.textContent=ch;l.style.animationDelay=(.15+k*.3+i*.05)+'s';sp.append(l)})});
 
 /* rotating word */
-const words=['clear schedules','RAID logs','status reports','clean handovers','aligned teams'];let wi=0;
-if(!RM)setInterval(()=>{const r=$('#rot');r.style.opacity=0;r.style.filter='blur(6px)';r.style.transform='translateY(8px)';setTimeout(()=>{wi=(wi+1)%words.length;r.textContent=words[wi];r.style.opacity=1;r.style.filter='none';r.style.transform='none'},350)},2400);
+let wi=0;
+if(!RM&&words.length>1)setInterval(()=>{const r=$('#rot');r.style.opacity=0;r.style.filter='blur(6px)';r.style.transform='translateY(8px)';setTimeout(()=>{wi=(wi+1)%words.length;r.textContent=words[wi];r.style.opacity=1;r.style.filter='none';r.style.transform='none'},350)},2400);
 
 /* ---------- gantt ---------- */
-const M=s=>{const[y,m]=s.split('-').map(Number);return y*12+m-1};
-const now=new Date(),nowM=now.getFullYear()*12+now.getMonth(),A0=2018*12,A1=(now.getFullYear()+1)*12,SP=A1-A0,pct=m=>(m-A0)/SP*100;
-$('#rows').style.setProperty('--yw',12/SP*100+'%');
-let yh='';for(let y=2018;y<=now.getFullYear();y++)yh+=`<span style="left:${pct(y*12+6)}%">${innerWidth<600&&y%2?'':y}</span>`;$('#years').innerHTML=yh;
-$('#rows').innerHTML=roles.map((r,i)=>{const s=M(r.s),e=r.e?M(r.e)+1:nowM+1;return `<div class="grow"><div class="glab">${r.label}<small>${r.sub}</small></div><div class="lane" style="--yw:${12/SP*100}%"><button class="gb ${r.type}${r.e?'':' ongoing'}" data-i="${i}" role="tab" aria-label="${r.title}, ${r.dates}" style="left:${pct(s)}%;width:${pct(e)-pct(s)}%;transition-delay:${i*.1}s"></button></div></div>`}).join('');
+const M=s=>{const m=/^(\d{4})-(\d{1,2})/.exec(String(s||''));return m?(+m[1])*12+(+m[2])-1:null};
+const now=new Date(),nowM=now.getFullYear()*12+now.getMonth();
+const tl=roles.map(r=>({...r,_s:M(r.start),_e:M(r.end)})).filter(r=>r._s!==null);
+const firstY=tl.length?Math.floor(Math.min(...tl.map(r=>r._s))/12):now.getFullYear();
+const A0=firstY*12,A1=(now.getFullYear()+1)*12,SP=Math.max(12,A1-A0),pct=m=>(m-A0)/SP*100;
+let yh='';for(let y=firstY;y<=now.getFullYear();y++)yh+=`<span style="left:${pct(y*12+6)}%">${innerWidth<600&&(y-firstY)%2?'':y}</span>`;$('#years').innerHTML=yh;
+$('#rows').innerHTML=tl.map((r,i)=>{const e=r._e!==null?r._e+1:nowM+1;const t=TYPES.includes(r.type)?r.type:'work';return `<div class="grow"><div class="glab">${esc(r.label||r.title)}<small>${esc(r.sub)}</small></div><div class="lane" style="--yw:${12/SP*100}%"><button class="gb ${t}${r._e!==null?'':' ongoing'}" data-i="${i}" role="tab" aria-label="${esc(r.title)}, ${esc(r.dates)}" style="left:${pct(r._s)}%;width:${Math.max(.8,pct(e)-pct(r._s))}%;transition-delay:${i*.1}s"></button></div></div>`}).join('');
 const nowLine=document.createElement('i');nowLine.className='now';$('#rows').append(nowLine);
-const placeNow=()=>{const lane=$('.lane');const rr=$('#rows').getBoundingClientRect(),lr=lane.getBoundingClientRect();nowLine.style.left=(lr.left-rr.left+lr.width*pct(nowM)/100)+'px'};
+const placeNow=()=>{const lane=$('.lane');if(!lane)return;const rr=$('#rows').getBoundingClientRect(),lr=lane.getBoundingClientRect();nowLine.style.left=(lr.left-rr.left+lr.width*pct(nowM)/100)+'px'};
 const bars=$$('.gb');
-const sel=(i,anim)=>{const r=roles[i];bars.forEach((b,j)=>{b.classList.toggle('sel',j===i);b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
- const p=$('#panel');p.classList.toggle('nomedia',!r.img);
- p.innerHTML=`<div><p class="mono">${r.dates}</p><h3>${r.title}</h3><p class="org">${r.org}</p><ul>${r.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div>${r.img?`<figure>${zoomBtn(r.img,r.cap,r.cap)}<figcaption>${r.cap}</figcaption></figure>`:''}`;
+const sel=(i,anim)=>{const r=tl[i];if(!r)return;bars.forEach((b,j)=>{b.classList.toggle('sel',j===i);b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ const p=$('#panel');p.classList.toggle('nomedia',!r.image);
+ p.innerHTML=`<div><p class="mono">${esc(r.dates)}</p><h3>${esc(r.title)}</h3><p class="org">${esc(r.org)}</p><ul>${arr(r.points).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>${r.image?`<figure>${zoomBtn(r.image,r.caption||r.title,r.caption||r.title)}<figcaption>${esc(r.caption)}</figcaption></figure>`:''}`;
  if(anim&&!RM){p.classList.remove('swap');void p.offsetWidth;p.classList.add('swap')}};
 $('#rows').addEventListener('click',e=>{const b=e.target.closest('.gb');if(b)sel(+b.dataset.i,true)});
-$('#rows').addEventListener('keydown',e=>{const b=e.target.closest('.gb');if(!b)return;let i=+b.dataset.i,j=null;if(/Down|Right/.test(e.key))j=(i+1)%roles.length;if(/Up|Left/.test(e.key))j=(i-1+roles.length)%roles.length;if(j!==null){e.preventDefault();sel(j,true);bars[j].focus()}});
-sel(2,false);
+$('#rows').addEventListener('keydown',e=>{const b=e.target.closest('.gb');if(!b)return;let i=+b.dataset.i,j=null;if(/Down|Right/.test(e.key))j=(i+1)%tl.length;if(/Up|Left/.test(e.key))j=(i-1+tl.length)%tl.length;if(j!==null){e.preventDefault();sel(j,true);bars[j].focus()}});
+if(tl.length){const work=tl.map((r,i)=>[r,i]).filter(([r])=>r.type==='work');sel(work.length?work[0][1]:0,false)}else $('#panel').innerHTML='<p class="empty">No roles added yet.</p>';
 
 /* ---------- ask ---------- */
-const kb=[
- [['risk','raid','register','issue','mitigat'],'On Kultura she maintained a 25-item risk register and helped prioritise six key risks. At Borgward she tracked risks, changes and approvals across 20+ projects, raising blockers with their likely cost or schedule impact. Her MSc dissertation (72%) studied procurement-phase construction risks with survey data from 54 professionals.'],
- [['tool','software','jira','excel','asana','notion','monday','clickup','sharepoint'],'Microsoft Project, Jira, Excel, Google Sheets, Asana, Monday.com, ClickUp, Notion, Teams, SharePoint and PowerPoint. On Kultura she kept evidence and decisions visible in ClickUp and Notion.'],
- [['method','agile','scrum','kanban','waterfall','hybrid','moscow'],'Agile, Scrum, Kanban, Waterfall, Hybrid and MoSCoW. At Borgward she added end-of-sprint reviews to recover an at-risk software project.'],
- [['visa','work in','right','relocat','start','notice','availab','graduate'],'She can work in the UK under the Graduate Route, is open to relocation and can start at short notice.'],
- [['role','job','looking','seek','position','hire','open to'],'Project Coordinator, PMO Analyst, Project Support and Assistant Project Manager roles across the UK.'],
- [['award','apm','win','won','challenge','prize'],'She was Quality Assurance Lead on Kultura, the team that won 1st place in the APM Wessex PM Challenge 2025.'],
- [['aiesec','international','cross-cultur','volunteer','culture'],'At AIESEC in Pune (Feb 2021 – Jan 2022) she coordinated with partners in Sri Lanka, Egypt and Turkey, supported two university MoUs, and led a six-person team recognised as Best Team / Best Delegation at the regional conference.'],
- [['borgward','experience','pune','multi','brand','career'],'At Borgward Group (Dec 2022 – Mar 2024) she kept 20+ client-facing projects moving across a 32-person organisation, reporting to the Director, and recovered a software project after its developer left.'],
- [['quality','qa','kultura','gdpr','accessib','kpi','acceptance'],'As QA Lead on Kultura she set the quality plan, acceptance criteria, KPIs and review checkpoints, and reviewed outputs against client, GDPR and accessibility requirements. Gaps became corrective actions before delivery.'],
- [['educat','degree','msc','study','universit','southampton','qualif','engineer','cgpa'],"MSc Project Management with Distinction from the University of Southampton (2024–25, Dean's List), and a BE in Instrumentation & Control Engineering from AISSMS IOIT, Pune (CGPA 8.72/10 with Distinction)."],
- [['cert','pmi','linkedin learning','course'],'PMI Kickoff: Agile and Predictive Project Management; Cognitive Project Management in AI (PMI); Project Management: Technical Projects and Project Resource Management (LinkedIn Learning).'],
- [['stakeholder','client','communicat','present','people','team','lead'],'She keeps people aligned through regular updates, MoMs and status reports. She led the Ufton Court assignment from an open brief to a client presentation in four weeks; one concept was shortlisted.'],
- [['budget','cost','supplier','procure','finance','change'],'At Borgward she tracked budgets, supplier quotations, resources, changes and approvals. Her MSc dissertation focused on procurement-phase risk.'],
- [['uk','sainsbury','retail','current','now'],"She currently works part-time as a Trading Assistant at Sainsbury's Local in Southampton, handling customer service, stock accuracy and shift handovers alongside her job search."],
- [['contact','email','reach','linkedin','cv','phone'],'Email yuktasoman8@gmail.com or connect on LinkedIn (linkedin.com/in/yukta-soman-535a0519a). Her CV and evidence portfolio are in the contact section.'],
- [['language','speak','hindi','marathi','english'],'English (fluent), Hindi (native) and Marathi (fluent).'],
- [['digital twin','research','paper','publish','sensor','final-year','final year'],'Her final-year project was an industry-sponsored digital twin box-lifting system, planned and documented over 8.5 months. It produced a working digital twin and a published paper.'],
- [['approach','process','how do','how does','plan','phase'],'Four phases: clarify the brief, plan the work (WBS, schedule, milestones, owners, dependencies), keep control (RAID logs, trackers, minutes, status reports) and deliver and hand over (acceptance checks, UAT, approvals).']];
-const sugg=['How does she manage risk?','Can she work in the UK?','What tools does she use?','Tell me about the APM award','International experience?'];
-$('#sugg').innerHTML=sugg.map(s=>`<button type="button">${s}</button>`).join('');
+const kb=arr(ASK.answers).map(a=>[arr(a.keywords).map(k=>String(k).toLowerCase().trim()).filter(Boolean),String(a.answer||'')]);
+$('#sugg').innerHTML=arr(ASK.suggestions).map(s=>`<button type="button">${esc(s)}</button>`).join('');
 const msgs=$('#msgs');
 const add=(t,w)=>{const d=document.createElement('div');d.className='msg '+w;d.textContent=t;msgs.append(d);msgs.scrollTop=msgs.scrollHeight};
-const answer=q=>{const s=q.toLowerCase();let best=null,sc=0;kb.forEach(e=>{const n=e[0].filter(k=>s.includes(k)).length;if(n>sc){sc=n;best=e}});return best?best[1]:"That isn't covered in the portfolio. Try asking about risk, tools, methods, experience, AIESEC, education, UK work rights or contact details, or email yuktasoman8@gmail.com."};
+const answer=q=>{const s=q.toLowerCase();let best=null,sc=0;kb.forEach(e=>{const n=e[0].filter(k=>s.includes(k)).length;if(n>sc){sc=n;best=e}});return best?best[1]:(ASK.fallback||"That isn't covered in the portfolio.")};
 const ask=q=>{q=q.trim();if(!q)return;add(q,'me');const t=document.createElement('div');t.className='msg bot typing';t.innerHTML='<span></span><span></span><span></span>';msgs.append(t);msgs.scrollTop=msgs.scrollHeight;setTimeout(()=>{t.remove();add(answer(q),'bot')},RM?0:700)};
-add("Hi! Ask me anything about Yukta's experience, skills or availability.",'bot');
+if(ASK.greeting)add(ASK.greeting,'bot');
 $('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
 $('#askf').addEventListener('submit',e=>{e.preventDefault();ask($('#q').value);$('#q').value=''});
 
 /* ---------- lightbox with FLIP zoom ---------- */
-const lb=$('#lb'),lbimg=$('#lbimg');let list=[],cur=0,srcEl=null,lastFocus=null;
+const lb=$('#lb'),lbimg=$('#lbimg');let list=[],cur=0,lastFocus=null;
 const items=()=>$$('[data-zoom]').filter(el=>el.offsetParent!==null||el.id==='pframe');
 const flipFrom=el=>{if(RM||!el)return;const a=el.getBoundingClientRect(),b=lbimg.getBoundingClientRect();if(!b.width)return;
  lbimg.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`,borderRadius:'22px',opacity:.6},{transform:'none',borderRadius:'14px',opacity:1}],{duration:550,easing:'cubic-bezier(.2,.8,.2,1)'})};
-const show=(i,el)=>{cur=(i+list.length)%list.length;const it=list[cur];lbimg.src=it.dataset.zoom;lbimg.alt=it.dataset.cap||'';$('#lbcap').textContent=it.dataset.cap||'';$('#lbcnt').textContent=(cur+1)+' / '+list.length;
+const show=(i,el)=>{if(!list.length)return;cur=(i+list.length)%list.length;const it=list[cur];lbimg.src=it.dataset.zoom;lbimg.alt=it.dataset.cap||'';$('#lbcap').textContent=it.dataset.cap||'';$('#lbcnt').textContent=(cur+1)+' / '+list.length;
  const go=()=>{if(el)flipFrom(el);else if(!RM)lbimg.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'})};
  if(lbimg.complete&&lbimg.naturalWidth)requestAnimationFrame(go);else lbimg.onload=()=>{lbimg.onload=null;go()}};
-const open=el=>{list=[...new Map(items().map(x=>[x.dataset.zoom,x])).values()];const i=list.findIndex(x=>x.dataset.zoom===el.dataset.zoom);srcEl=el;lastFocus=document.activeElement;
+const open=el=>{list=[...new Map(items().map(x=>[x.dataset.zoom,x])).values()];const i=list.findIndex(x=>x.dataset.zoom===el.dataset.zoom);lastFocus=document.activeElement;
  lb.classList.add('open');document.body.style.overflow='hidden';requestAnimationFrame(()=>lb.classList.add('show'));show(i<0?0:i,el);$('#lbx').focus()};
 const close=()=>{const target=list[cur];const b=lbimg.getBoundingClientRect(),a=target&&target.getBoundingClientRect();lb.classList.remove('show');
  const end=()=>{lb.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus({preventScroll:true})};
@@ -635,8 +603,8 @@ if(FINE&&!RM){$('.hero').addEventListener('pointermove',e=>{const r=pf.getBoundi
 
 /* ---------- gallery controls ---------- */
 const gal=$('#gallery'),gt=$('#gtrack'),gcards=$$('.gcard');let galMax=0;
-const sizeGal=()=>{if(innerWidth<=860){gal.style.height='';return}galMax=Math.max(0,gt.scrollWidth-innerWidth+innerWidth*.1);gal.style.height=(innerHeight+galMax)+'px'};
-const gstep=d=>{if(innerWidth<=860){gt.scrollBy({left:d*gcards[0].offsetWidth,behavior:'smooth'});return}const top=gal.offsetTop,cw=gcards[0].offsetWidth+28;scrollTo({top:clamp(scrollY-top+d*cw,0,galMax)+top,behavior:RM?'auto':'smooth'})};
+const sizeGal=()=>{if(innerWidth<=860||!gcards.length){gal.style.height='';galMax=0;return}galMax=Math.max(0,gt.scrollWidth-innerWidth+innerWidth*.1);gal.style.height=(innerHeight+galMax)+'px'};
+const gstep=d=>{if(!gcards.length)return;if(innerWidth<=860){gt.scrollBy({left:d*gcards[0].offsetWidth,behavior:'smooth'});return}const top=gal.offsetTop,cw=gcards[0].offsetWidth+28;scrollTo({top:clamp(scrollY-top+d*cw,0,galMax)+top,behavior:RM?'auto':'smooth'})};
 $('#gprev').onclick=()=>gstep(-1);$('#gnext').onclick=()=>gstep(1);
 
 /* ---------- scroll engine ---------- */
@@ -644,7 +612,7 @@ const nav=$$('#links a'),lime=$('#lime'),secs=nav.map(a=>$(a.getAttribute('href'
 const tilts=$$('.tilt'),cards=$$('.scard'),htext=$('#htext'),stage=$('#stage');
 let ticking=false;
 const frame=()=>{ticking=false;const H=innerHeight,y=scrollY,d=document.documentElement;
- $('#prog').style.transform=`scaleX(${y/(d.scrollHeight-H)})`;$('#top').classList.toggle('show',y>800);
+ $('#prog').style.transform=`scaleX(${y/Math.max(1,d.scrollHeight-H)})`;$('#top').classList.toggle('show',y>800);
  let c=null;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<H*.45)c=nav[i]});nav.forEach(a=>a.classList.toggle('on',a===c));
  if(c){lime.style.opacity=1;lime.style.left=c.offsetLeft+'px';lime.style.width=c.offsetWidth+'px'}else lime.style.opacity=0;
  if(RM)return;
@@ -658,7 +626,8 @@ const frame=()=>{ticking=false;const H=innerHeight,y=scrollY,d=document.document
 const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
 addEventListener('scroll',req,{passive:true});
 const onResize=()=>{sizeGal();placeNow();req()};addEventListener('resize',onResize);
-addEventListener('load',onResize);onResize();
+addEventListener('load',onResize);onResize();setTimeout(onResize,600);
+}
 
 /* ---------- 3D starfield (speeds up with scroll) ---------- */
 const cv=$('#stars'),cx=cv.getContext('2d');let W,Hh,dpr,vel=0,lastY=scrollY;

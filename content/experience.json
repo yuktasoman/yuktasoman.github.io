@@ -1,0 +1,122 @@
+[
+  {
+    "label": "BE Instrumentation & Control",
+    "sub": "AISSMS IOIT, Pune",
+    "type": "study",
+    "start": "2018-08",
+    "end": "2022-06",
+    "dates": "2018 – 2022",
+    "title": "BE Instrumentation and Control Engineering",
+    "org": "AISSMS IOIT, Pune",
+    "points": [
+      "CGPA 8.72/10 with Distinction.",
+      "Industry-sponsored final-year project: a digital twin box-lifting system, planned and documented over 8.5 months.",
+      "Published research on digital twin technology."
+    ],
+    "image": "/assets/img/digital-twin.webp",
+    "caption": "Digital twin simulation built in iPhysics Player for the final-year project."
+  },
+  {
+    "label": "International Relations Manager",
+    "sub": "AIESEC in Pune",
+    "type": "lead",
+    "start": "2021-02",
+    "end": "2022-01",
+    "dates": "Feb 2021 – Jan 2022",
+    "title": "International Relations Manager & Senior Manager, University Relations",
+    "org": "AIESEC in Pune",
+    "points": [
+      "Coordinated with university partners and AIESEC teams in Sri Lanka, Egypt and Turkey across cultures and time zones.",
+      "Supported two university MoUs and presented opportunities at six colleges.",
+      "Led a six-person volunteer team recognised as Best Team / Best Delegation at the regional conference.",
+      "Part of the Pune entity recognised as Best Entity in India at the national conference."
+    ],
+    "image": "/assets/img/aiesec-team.jpg",
+    "caption": "October regional conference, Best Team / Best Delegation. Yukta is in the centre."
+  },
+  {
+    "label": "Brand Development Manager",
+    "sub": "Borgward Group, Pune",
+    "type": "work",
+    "start": "2022-12",
+    "end": "2024-03",
+    "dates": "Dec 2022 – Mar 2024",
+    "title": "Brand Development Manager",
+    "org": "Borgward Group, Pune · reporting to the Director",
+    "points": [
+      "Kept 20+ client-facing software, website, digital, creative and technical projects moving across a 32-person organisation.",
+      "Turned client briefs into schedules, milestones, owners and action trackers, and captured decisions in MoMs.",
+      "Tracked budgets, supplier quotations, resources, risks, changes and approvals, raising blockers with their likely cost or schedule impact.",
+      "Recovered a software project after its developer left: clarified client concerns, secured freelance cover and added end-of-sprint reviews.",
+      "Researched and presented a seven-part educational video series on technical topics; the strongest reached about 3,400 views."
+    ],
+    "image": "/assets/img/borgward-delivery.svg",
+    "caption": "Non-confidential reconstruction of responsibilities. No client or commercially sensitive information is shown."
+  },
+  {
+    "label": "MSc Project Management",
+    "sub": "University of Southampton",
+    "type": "study",
+    "start": "2024-09",
+    "end": "2025-09",
+    "dates": "2024 – 2025",
+    "title": "MSc Project Management, Distinction",
+    "org": "University of Southampton",
+    "points": [
+      "Dean's List for outstanding achievement.",
+      "Dissertation (72%) on procurement-phase construction risks, using survey data from 54 professionals."
+    ],
+    "image": "/assets/img/apm-award.jpg",
+    "caption": "APM Project Management Challenge 2025 winner certificate and trophy."
+  },
+  {
+    "label": "Quality Assurance Lead",
+    "sub": "Kultura client project",
+    "type": "client",
+    "start": "2024-10",
+    "end": "2025-05",
+    "dates": "Oct 2024 – May 2025",
+    "title": "Quality Assurance Lead, Kultura",
+    "org": "University of Southampton client project · APM Wessex winner 2025",
+    "points": [
+      "Set the quality plan, acceptance criteria, KPIs and review checkpoints.",
+      "Maintained a 25-item risk register and helped prioritise six key risks.",
+      "Reviewed outputs against client, GDPR and accessibility requirements, and turned gaps into corrective actions.",
+      "Kept evidence, decisions and progress visible in ClickUp and Notion."
+    ],
+    "image": "/assets/img/kultura-prototype.webp",
+    "caption": "Kultura prototype by The Thrive Tribe for the APM Wessex Region challenge."
+  },
+  {
+    "label": "Project Lead",
+    "sub": "Ufton Court client project",
+    "type": "client",
+    "start": "2025-01",
+    "end": "2025-02",
+    "dates": "Jan – Feb 2025",
+    "title": "Project Lead, Exploring Navigation",
+    "org": "Ufton Court client project",
+    "points": [
+      "Led a four-week assignment from an open brief to a project plan, team actions and a final client presentation.",
+      "One concept was shortlisted for possible implementation."
+    ],
+    "image": "/assets/img/ufton-navigation.webp",
+    "caption": "Operation Ufton Rescue, one of the concepts presented to Ufton Court."
+  },
+  {
+    "label": "Trading Assistant, part-time",
+    "sub": "Sainsbury's Local, Southampton",
+    "type": "work",
+    "start": "2025-04",
+    "end": "",
+    "dates": "Apr 2025 – present",
+    "title": "Trading Assistant (part-time)",
+    "org": "Sainsbury's Local, Southampton",
+    "points": [
+      "Customer service, stock accuracy and clear shift handovers in a fast-paced UK retail environment.",
+      "Balancing changing priorities alongside study and job search."
+    ],
+    "image": "",
+    "caption": ""
+  }
+]

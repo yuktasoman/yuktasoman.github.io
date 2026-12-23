@@ -1,0 +1,277 @@
+# Pages CMS configuration — admin panel for yuktasoman.com
+# Open https://app.pagescms.org, sign in with GitHub and choose this repository.
+# Every save is committed to the main branch and GitHub Pages republishes the site in about a minute.
+
+media:
+  - name: images
+    label: Images
+    input: assets/img
+    output: /assets/img
+    categories: [image]
+    rename: safe
+    maxsize: 5MB
+  - name: documents
+    label: Documents (CV, PDFs)
+    input: assets/docs
+    output: /assets/docs
+    extensions: [pdf]
+    rename: safe
+    maxsize: 10MB
+
+content:
+  # ---------------------------------------------------------------- Profile
+  - name: settings
+    label: Profile, CV & contact
+    type: file
+    path: content/settings.json
+    fields:
+      - { name: firstName, label: First name, type: string, required: true }
+      - { name: lastName, label: Last name, type: string }
+      - { name: role, label: Job title (under your name), type: string }
+      - name: portrait
+        label: Portrait photo
+        type: image
+        description: Square or portrait photos work best. Used in the hero, menu bar, Ask and contact sections.
+        options: { media: images }
+      - { name: portraitCaption, label: Portrait caption (shown full screen), type: string }
+      - name: cv
+        label: CV (PDF)
+        type: file
+        description: Upload your latest CV here. Every "Download CV" button on the site uses this file.
+        options: { media: documents }
+      - name: portfolioPdf
+        label: Evidence portfolio (PDF)
+        type: file
+        options: { media: documents }
+      - { name: status, label: Status pill (top of hero), type: string, description: "e.g. Open to UK roles · Graduate Route. Leave empty to hide it." }
+      - { name: tagline, label: Tagline, type: text, description: The rotating words are added after this sentence. }
+      - name: rotatingWords
+        label: Rotating words
+        type: string
+        list: true
+      - name: badges
+        label: Floating badges around the photo (up to 3)
+        type: object
+        list: { max: 3 }
+        fields:
+          - { name: title, label: Big text, type: string }
+          - { name: subtitle, label: Small text, type: string }
+          - name: color
+            label: Colour
+            type: select
+            values:
+              - { value: blue, label: Blue }
+              - { value: teal, label: Teal }
+              - { value: amber, label: Amber }
+              - { value: coral, label: Coral }
+      - { name: email, label: Email address, type: string }
+      - { name: linkedin, label: LinkedIn URL, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: ctaTitle, label: Contact heading (white part), type: string }
+      - { name: ctaAccent, label: Contact heading (blue part), type: string }
+      - { name: ctaText, label: Contact paragraph, type: text }
+      - { name: footer, label: Footer text, type: string }
+      - { name: pageTitle, label: Browser tab title, type: string }
+      - { name: metaDescription, label: Search engine description, type: text }
+
+  # ---------------------------------------------------------------- Page sections
+  - name: stats
+    label: Track record numbers
+    type: file
+    path: content/stats.json
+    list: true
+    fields:
+      - { name: value, label: Number, type: number, description: Whole number; it counts up on screen. }
+      - { name: suffix, label: After the number, type: string, description: "e.g. + or st" }
+      - { name: label, label: Label, type: string }
+
+  - name: approach
+    label: Approach (how I work)
+    type: file
+    path: content/approach.json
+    list: true
+    fields:
+      - { name: title, label: Phase title, type: string }
+      - { name: text, label: Description, type: text }
+      - { name: points, label: Bullet points, type: string, list: true }
+      - name: color
+        label: Bullet colour
+        type: select
+        values:
+          - { value: blue, label: Blue }
+          - { value: teal, label: Teal }
+          - { value: amber, label: Amber }
+          - { value: coral, label: Coral }
+
+  - name: experience
+    label: Experience timeline
+    type: file
+    path: content/experience.json
+    list: true
+    fields:
+      - { name: title, label: Role title, type: string, required: true }
+      - { name: org, label: Organisation line, type: string }
+      - { name: label, label: Short label on the timeline, type: string }
+      - { name: sub, label: Small text on the timeline, type: string }
+      - name: type
+        label: Bar colour / type
+        type: select
+        values:
+          - { value: work, label: Work (blue) }
+          - { value: client, label: Client project (teal) }
+          - { value: lead, label: Leadership (amber) }
+          - { value: study, label: Education (pale) }
+      - { name: start, label: Start month, type: string, required: true, description: "Format YYYY-MM, e.g. 2024-10" }
+      - { name: end, label: End month, type: string, description: "Format YYYY-MM. Leave empty if this role is ongoing." }
+      - { name: dates, label: Dates as shown, type: string, description: "e.g. Oct 2024 – May 2025" }
+      - { name: points, label: Bullet points, type: text, list: true }
+      - name: image
+        label: Image (optional)
+        type: image
+        options: { media: images }
+      - { name: caption, label: Image caption, type: string }
+
+  - name: cases
+    label: Case studies
+    type: file
+    path: content/cases.json
+    list: true
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: badge, label: Badge, type: string }
+      - { name: summary, label: Summary, type: text }
+      - name: image
+        label: Main image
+        type: image
+        options: { media: images }
+      - { name: alt, label: Main image description, type: string, description: Describes the image for screen readers and the full-screen caption. }
+      - name: inset
+        label: Small overlapping image (optional)
+        type: image
+        options: { media: images }
+      - { name: insetAlt, label: Small image description, type: string }
+      - name: facts
+        label: Facts
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string, description: "e.g. Role, Actions, Outcome" }
+          - { name: text, label: Text, type: text }
+      - name: numbers
+        label: Key numbers
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Number, type: string }
+          - { name: label, label: Label, type: string }
+
+  - name: gallery
+    label: Moments gallery
+    type: file
+    path: content/gallery.json
+    list: true
+    fields:
+      - name: image
+        label: Image
+        type: image
+        required: true
+        options: { media: images }
+      - { name: title, label: Title, type: string }
+      - { name: caption, label: Caption, type: text }
+
+  - name: skills
+    label: Skills & tools
+    type: file
+    path: content/skills.json
+    fields:
+      - name: columns
+        label: Skills table columns
+        type: string
+        list: true
+        description: The places shown across the top of the table (e.g. Borgward, Kultura).
+      - name: capabilities
+        label: Skills table rows
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Capability, type: string }
+          - name: usedAt
+            label: Used at
+            type: string
+            list: true
+            description: Type column names exactly as written above. Each one gets a tick.
+      - { name: tools, label: Tools, type: string, list: true }
+      - { name: methods, label: Methods, type: string, list: true }
+      - { name: languages, label: Languages, type: string, list: true }
+
+  - name: education
+    label: Education & certifications
+    type: file
+    path: content/education.json
+    fields:
+      - name: award
+        label: Award card
+        type: object
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            options: { media: images }
+          - { name: alt, label: Photo description, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: string }
+      - name: degrees
+        label: Degrees
+        type: object
+        list: true
+        fields:
+          - { name: highlight, label: Big highlight, type: string, description: "e.g. MSc or 8.72" }
+          - { name: highlightSmall, label: Small text after highlight, type: string, description: "e.g. /10" }
+          - { name: years, label: Years and institution, type: string }
+          - { name: title, label: Degree title, type: string }
+          - { name: text, label: Description, type: text }
+      - name: certifications
+        label: Certifications
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Certificate, type: string }
+          - { name: issuer, label: Issued by, type: string }
+
+  - name: ask
+    label: Ask the portfolio (Q&A)
+    type: file
+    path: content/ask.json
+    fields:
+      - { name: greeting, label: First message, type: text }
+      - { name: suggestions, label: Suggested questions, type: string, list: true }
+      - name: answers
+        label: Answers
+        type: object
+        list: true
+        fields:
+          - name: keywords
+            label: Keywords
+            type: string
+            list: true
+            description: Lower-case words or word-starts. The answer with the most matching keywords is shown.
+          - { name: answer, label: Answer, type: text }
+      - { name: fallback, label: Reply when nothing matches, type: text }
+
+  - name: sections
+    label: Section headings
+    type: file
+    path: content/sections.json
+    fields:
+      - name: stats
+        label: Track record
+        type: object
+        fields: [{ name: kicker, label: Small label, type: string }, { name: title, label: Heading (white part), type: string }, { name: accent, label: Heading (blue part), type: string }, { name: lede, label: Intro sentence, type: text }]
+      - { name: approach, label: Approach, type: object, fields: [{ name: kicker, label: Small label, type: string }, { name: title, label: Heading (white part), type: string }, { name: accent, label: Heading (blue part), type: string }, { name: lede, label: Intro sentence, type: text }] }
+      - { name: experience, label: Experience, type: object, fields: [{ name: kicker, label: Small label, type: string }, { name: title, label: Heading (white part), type: string }, { name: accent, label: Heading (blue part), type: string }, { name: lede, label: Intro sentence, type: text }] }
+      - { name: cases, label: Case studies, type: object, fields: [{ name: kicker, label: Small label, type: string }, { name: title, label: Heading (white part), type: string }, { name: accent, label: Heading (blue part), type: string }, { name: lede, label: Intro sentence, type: text }] }
+      - { name: gallery, label: Moments gallery, type: object, fields: [{ name: kicker, label: Small label, type: string }, { name: title, label: Heading (white part), type: string }, { name: accent, label: Heading (blue part), type: string }, { name: lede, label: Intro sentence, type: text }] }
+      - { name: skills, label: Skills, type: object, fields: [{ name: kicker, label: Small label, type: string }, { name: title, label: Heading (white part), type: string }, { name: accent, label: Heading (blue part), type: string }, { name: lede, label: Intro sentence, type: text }] }
+      - { name: education, label: Education, type: object, fields: [{ name: kicker, label: Small label, type: string }, { name: title, label: Heading (white part), type: string }, { name: accent, label: Heading (blue part), type: string }, { name: lede, label: Intro sentence, type: text }] }
+      - { name: ask, label: Ask the portfolio, type: object, fields: [{ name: kicker, label: Small label, type: string }, { name: title, label: Heading (white part), type: string }, { name: accent, label: Heading (blue part), type: string }, { name: lede, label: Intro sentence, type: text }] }
+      - { name: contact, label: Contact, type: object, fields: [{ name: kicker, label: Small label, type: string }, { name: title, label: Heading (white part), type: string }, { name: accent, label: Heading (blue part), type: string }, { name: lede, label: Intro sentence, type: text }] }
