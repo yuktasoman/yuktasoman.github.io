@@ -2,8 +2,9 @@
   "firstName": "Yukta",
   "lastName": "Soman",
   "role": "Project Coordinator & PMO Analyst",
-  "pageTitle": "Yukta Soman — Project Coordinator",
-  "metaDescription": "Yukta Soman, Project Coordinator & PMO Analyst. Plans, risks and people. Kept in step.",
+  "portrait": "/assets/img/portrait.webp",
+  "portraitCaption": "Yukta Soman, Project Coordinator & PMO Analyst",
+  "cv": "/assets/docs/yukta-soman-cv.pdf",
   "status": "Open to UK roles · Graduate Route",
   "tagline": "Plans, risks and people. Kept in step. I turn open briefs into",
   "rotatingWords": [
@@ -13,32 +14,27 @@
     "clean handovers",
     "aligned teams"
   ],
-  "portrait": "/assets/img/portrait.webp",
-  "portraitCaption": "Yukta Soman, Project Coordinator & PMO Analyst",
   "badges": [
     {
       "title": "1st place",
-      "subtitle": "APM Wessex PM Challenge 2025",
-      "color": "amber"
+      "subtitle": "APM Wessex PM Challenge 2025"
     },
     {
       "title": "20+",
-      "subtitle": "projects coordinated",
-      "color": "teal"
+      "subtitle": "projects coordinated"
     },
     {
       "title": "MSc · Distinction",
-      "subtitle": "University of Southampton",
-      "color": "blue"
+      "subtitle": "University of Southampton"
     }
   ],
-  "cv": "/assets/docs/Yukta-Soman-Project-Management-CV.pdf",
-  "portfolioPdf": "/assets/docs/Yukta-Soman-Project-Management-Portfolio.pdf",
   "email": "yuktasoman8@gmail.com",
   "linkedin": "https://www.linkedin.com/in/yukta-soman-535a0519a",
   "location": "Southampton, UK",
   "ctaTitle": "Your next project.",
   "ctaAccent": "Kept on track.",
   "ctaText": "Seeking Project Coordinator, PMO Analyst, Project Support and Assistant Project Manager roles across the UK. Can work under the Graduate Route, open to relocation and able to start at short notice.",
-  "footer": "© 2026 Yukta Soman · Southampton, UK"
+  "footer": "© 2026 Yukta Soman · Southampton, UK",
+  "pageTitle": "Yukta Soman — Project Coordinator",
+  "metaDescription": "Yukta Soman, Project Coordinator & PMO Analyst. Plans, risks and people. Kept in step."
 }
